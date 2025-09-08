@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LokYatra - Madhya Pradesh Tourism</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0; padding: 0;
+      background-color: #f3f8ff;
+      color: #232323;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 40% 30%, #f3f8ff 60%, #d0e6fa 100%);
+    }
+    #locationPage {
+      width: 100%;
+      max-width: 520px;
+      background: white;
+      padding: 40px 32px 60px;
+      box-shadow: 0 8px 32px rgba(0,40,100,0.14);
+      border-radius: 18px;
+      box-sizing: border-box;
+      margin: 20px auto;
+      border-top: 8px solid #40b3e3;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #locationPage h1 {
+      color: #1271c6;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+    form#locationForm {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 20px;
+    }
+    label {
+      text-align: left;
+      font-weight: 600;
+      color: #1271c6;
+      font-size: 1rem;
+      grid-column: span 2;
+    }
+    input[type="text"], input[type="number"] {
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      border-radius: 10px;
+      border: 2px solid #95dff9;
+      background: #effaff;
+      width: 100%;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus, input[type="number"]:focus {
+      border-color: #40b3e3;
+      outline: none;
+      background: #def3ff;
+    }
+    button {
+      grid-column: span 2;
+      padding: 16px 0;
+      font-weight: 700;
+      font-size: 1.15rem;
+      border-radius: 12px;
+      background-color: #40b3e3;
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(64,179,227,0.25);
+    }
+    button:hover, button:focus {
+      background-color: #1271c6;
+      outline: none;
+    }
+    #loginPage {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 40px 32px;
+      box-shadow: 0 8px 32px rgba(0,40,100,0.14);
+      border-radius: 18px;
+      text-align: center;
+      box-sizing: border-box;
+      transition: opacity 0.5s ease;
+      margin: 20px auto;
+      border-top: 8px solid #40b3e3;
+      display: flex;
+      flex-direction: column;
+    }
+    #mainPortal {
+      display: none;
+      max-width: 1150px;
+      padding: 0 24px 60px;
+      margin: 40px auto;
+      box-shadow: none;
+      border-radius: 18px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: #f3f8ff;
+      color: inherit;
+      display: block;
+      height: 100vh;
+    }
+    h2, h1 {
+      margin-bottom: 24px;
+      font-weight: 700;
+      color: #1271c6;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 3px 12px rgba(33, 158, 188, 0.45);
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      text-align: left;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      color: #1271c6;
+    }
+    input[type="text"], input[type="password"], input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      border: 2px solid #95dff9;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      box-sizing: border-box;
+      background: #effaff;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, input[type="number"]:focus {
+      border-color: #40b3e3;
+      outline: none;
+      background: #def3ff;
+    }
+    button {
+      background-color: #40b3e3;
+      border: none;
+      padding: 14px 28px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+      transition: background-color 0.3s ease, box-shadow 0.3s;
+      width: 100%;
+      box-sizing: border-box;
+      box-shadow: 0 2px 8px rgba(64,179,227,0.17);
+    }
+    button:hover, button:focus {
+      background-color: #1271c6;
+      outline: none;
+    }
+    header {
+      position: relative;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/3/34/Khajuraho_Erotic_Temple_Carvings%2C_Madhya_Pradesh.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 110px 20px 90px;
+      overflow: hidden;
+      font-weight: 600;
+      border-radius: 18px 18px 0 0;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(23,43,77,0.62);
+      z-index: 0;
+    }
+    header h1, header p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+    }
+    header h1 {
+      font-size: 3.4rem;
+      margin-bottom: 12px;
+      color: #ffda47;
+    }
+    header p {
+      font-weight: 400;
+      font-size: 1.2rem;
+    }
+    nav {
+      background-color: #1271c6;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 14px rgba(18,113,198,0.19);
+      border-radius: 0 0 14px 14px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: #f9f9f9;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 6px 4px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus {
+      border-bottom: 3px solid #ffda47;
+      color: #ffda47;
+      outline: none;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      width: 28px;
+      height: 22px;
+      justify-content: space-between;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .hamburger span {
+      height: 3.5px;
+      background-color: #f9f9f9;
+      border-radius: 2px;
+      transition: 0.3s ease-in-out;
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 52px;
+        right: 20px;
+        background: #1271c6;
+        padding: 10px 24px;
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(18,113,198,0.45);
+        width: 200px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+    main {
+      max-width: 1200px;
+      margin: 40px auto 60px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+    section {
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(64,179,227,0.20);
+      border-top: 6px solid #ffda47;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      min-height: 16em;
+      cursor: pointer;
+    }
+    section:hover,
+    section:focus-within {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 12px 30px rgba(18,113,198,0.31);
+      outline: none;
+    }
+    h2 {
+      color: #1271c6;
+      padding-left: 0;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li {
+      margin: 12px 0;
+      padding-left: 28px;
+      position: relative;
+      font-weight: 500;
+      color: #333e48;
+      font-size: 1rem;
+    }
+    ul li::before {
+      content: "➤";
+      color: #40b3e3;
+      position: absolute;
+      left: 0;
+      font-size: 1.1rem;
+      top: 0;
+      line-height: 1;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 22px;
+      background-color: #ffda47;
+      color: #1271c6;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-align: center;
+      user-select: none;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(255,218,71,0.16);
+    }
+    .btn:hover,
+    .btn:focus {
+      background-color: #ffe88c;
+      outline: none;
+    }
+    footer {
+      background-color: #1271c6;
+      color: #fff;
+      text-align: center;
+      padding: 32px 20px;
+      font-weight: 500;
+      border-radius: 0 0 18px 18px;
+    }
+    footer p {
+      margin: 6px 0;
+      font-size: 1rem;
+    }
+    .icons {
+      margin-top: 12px;
+    }
+    .icons span {
+      margin: 0 12px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      display: inline-block;
+    }
+    .icons span:hover, .icons span:focus {
+      color: #ffda47;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top:0; left:0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.35);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 34px;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(18,113,198,0.14);
+      max-width: 480px;
+      width: 90vw;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal-content h2 {
+      color: #1271c6;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .close-btn {
+      background: #40b3e3;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      margin-top: 22px;
+      cursor: pointer;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .close-btn:hover, .close-btn:focus {
+      background: #1271c6;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+<!-- Login Page -->
+<div id="loginPage" role="main" aria-label="Login Page">
+  <h1>Welcome to LokYatra</h1>
+  <h2>Login to Start Your Journey</h2>
+  <form id="loginForm" aria-label="User login form">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" placeholder="Enter Username" required />
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" placeholder="Enter Password" required />
+    <button type="submit">Login</button>
+  </form>
+</div>
+<!-- Location Selection Page -->
+<div id="locationPage" role="main" aria-label="Location Selection" style="display:none; max-width: 480px; margin: 20px auto; background: white; padding: 40px 32px; border-radius: 18px; box-shadow: 0 8px 32px rgba(0,40,100,0.14);">
+  <h1 style="color:#1271c6; font-weight:700; margin-bottom: 28px; text-align:center;">Select Your Travel Route</h1>
+  <form id="locationForm" aria-label="Location selection form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px 20px;">
+    <label for="currentLocation" style="grid-column: span 2; text-align:left;">Current Location</label>
+    <input id="currentLocation" name="currentLocation" type="text" placeholder="Enter Current Location" required style="padding: 14px 16px; border-radius: 10px; border: 2px solid #95dff9; background:#effaff;" />
+    <label for="destination" style="grid-column: span 2; text-align:left;">Destination</label>
+    <input id="destination" name="destination" type="text" placeholder="Enter Destination" required style="padding: 14px 16px; border-radius: 10px; border: 2px solid #95dff9; background:#effaff;" />
+    <label for="daysCount" style="grid-column: span 2; text-align:left;">Number of Days</label>
+    <input id="daysCount" name="daysCount" type="number" placeholder="Enter Number of Days" min="1" max="30" required style="padding: 14px 16px; border-radius: 10px; border: 2px solid #95dff9; background:#effaff;" />
+    <button type="submit" style="grid-column: span 2; padding: 16px 0; font-weight:700; font-size:1.15rem; border-radius: 12px; background-color: #40b3e3; color: white; cursor:pointer; box-shadow: 0 4px 12px rgba(64,179,227,0.25); transition: background-color 0.3s ease">Continue</button>
+  </form>
+</div>
+<!-- Main Portal -->
+<div id="mainPortal" role="main" aria-label="Main LokYatra Portal" style="display:none;">
+  <header>
+    <h1>LokYatra - Madhya Pradesh Tourism</h1>
+    <p>Personalized, Local & Cultural Travel Experience</p>
+  </header>
+  <nav>
+    <div class="hamburger" aria-label="Toggle menu" tabindex="0" role="button" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="javascript:void(0);" onclick="openAttractions()"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=48&h=48&q=80" alt="Attractions Icon" /> Attractions</a></li>
+      <li><a href="javascript:void(0);" onclick="openCalendar(window.travelDays)"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=48&h=48&q=80" alt="Festivals Icon" /> Festivals</a></li>
+      <li><a href="javascript:void(0);" onclick="openItinerary(window.travelLocation, window.travelDestination, window.travelDays)"><img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=48&h=48&q=80" alt="Planner Icon" /> Planner</a></li>
+      <li><a href="javascript:void(0);" onclick="openLocalInfo()"><img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=48&h=48&q=80" alt="Local Info Icon" /> Local Info</a></li>
+      <li><a href="javascript:void(0);" onclick="openCuisine(window.travelLocation)"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=48&h=48&q=80" alt="Cuisine Icon" /> Cuisine</a></li>
+      <li><a href="javascript:void(0);" onclick="openMap()"><img src="https://images.unsplash.com/photo-1486308510493-c69f8f01ee1d?auto=format&w=48&h=48&q=80" alt="Map Icon" /> Offline Map</a></li>
+      <li><a href="javascript:void(0);" onclick="openBusiness()"><img src="https://images.unsplash.com/photo-1532375810709-39e89db92e11?auto=format&w=48&h=48&q=80" alt="Business Icon" /> Businesses</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section id="attractions" tabindex="0" onclick="openAttractions()">
+      <div class="section-header">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=48&h=48&q=80" alt="Attractions" />
+        <h2>Hidden Local Attractions</h2>
+      </div>
+      <ul id="attractionsList">
+        <!-- Attractions will be populated dynamically -->
+      </ul>
+      <a href="javascript:void(0);" class="btn" onclick="openAttractions()">Plan Your Visit</a>
+    </section>
+    <section id="calendar" tabindex="0" onclick="openCalendar(window.travelDays)">
+      <div class="section-header">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=48&h=48&q=80" alt="Festivals" />
+        <h2>Cultural & Festival Calendar</h2>
+      </div>
+      <ul id="calendarList">
+        <!-- Festivals will be populated dynamically -->
+      </ul>
+      <a href="javascript:void(0);" class="btn" onclick="openCalendar(window.travelDays)">View Calendar</a>
+    </section>
+    <section id="planner" tabindex="0" onclick="openItinerary(window.travelLocation, window.travelDestination, window.travelDays)">
+      <div class="section-header">
+        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&w=48&h=48&q=80" alt="Planner" />
+        <h2>Smart Itinerary Planner</h2>
+      </div>
+      <div id="plannerContent">
+        <!-- Itinerary will be populated dynamically -->
+      </div>
+      <a href="javascript:void(0);" class="btn" onclick="openItinerary(window.travelLocation, window.travelDestination, window.travelDays)">Start Planning</a>
+    </section>
+    <section id="local-info" tabindex="0" onclick="openLocalInfo()">
+      <div class="section-header">
+        <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&w=48&h=48&q=80" alt="Local Info" />
+        <h2>Emergency & Local Info</h2>
+      </div>
+      <ul id="localInfoList">
+        <!-- Local Info will be populated dynamically -->
+      </ul>
+      <a href="javascript:void(0);" class="btn" onclick="openLocalInfo()">Safety Tips</a>
+    </section>
+    <section id="cuisine" tabindex="0" onclick="openCuisine(window.travelLocation)">
+      <div class="section-header">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&w=48&h=48&q=80" alt="Cuisine" />
+        <h2>Local Cuisine Highlights</h2>
+      </div>
+      <ul id="cuisineList">
+        <!-- Cuisine will be populated dynamically -->
+      </ul>
+      <a href="javascript:void(0);" class="btn" onclick="openCuisine(window.travelLocation)">Explore Cuisine</a>
+    </section>
+    <section id="map" tabindex="0" onclick="openMap()">
+      <div class="section-header">
+        <img src="https://images.unsplash.com/photo-1486308510493-c69f8f01ee1d?auto=format&w=48&h=48&q=80" alt="Map" />
+        <h2>Offline Travel Map</h2>
+      </div>
+      <p>Download maps with tourist spots, hotels, and safety info.</p>
+      <a href="javascript:void(0);" class="btn" onclick="openMap()">Download Now</a>
+    </section>
+    <section id="business" tabindex="0" onclick="openBusiness()">
+      <div class="section-header">
+        <img src="https://images.unsplash.com/photo-1532375810709-39e89db92e11?auto=format&w=48&h=48&q=80" alt="Business" />
+        <h2>Boost to Local Businesses</h2>
+      </div>
+      <ul id="businessList">
+        <!-- Businesses will be populated dynamically -->
+      </ul>
+      <a href="javascript:void(0);" class="btn" onclick="openBusiness()">Support Local</a>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 LokYatra</p>
+    <div class="icons" role="contentinfo" aria-label="Contact icons">
+      <span tabindex="0" aria-label="Website icon">🌐</span>
+      <span tabindex="0" aria-label="Phone icon">📞</span>
+      <span tabindex="0" aria-label="Email icon">✉️</span>
+    </div>
+  </footer>
+</div>
+<!-- Reusable Modal -->
+<div id="generalModal" class="modal" aria-hidden="true" aria-label="Popup Dialog">
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <h2 id="modalTitle">Title</h2>
+    <div id="modalBody">Content loading...</div>
+    <button class="close-btn" onclick="closeGeneralModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  // Databases for cities with itineraries
+  const cityData = {
+    Indore: {
+      attractions: ['Rajwada Palace', 'Sarafa Bazaar Night Market', 'Lal Bagh Palace', 'Kanch Mandir'],
+      festivals: [{ name: 'Malwa Utsav', month: 'November' }, { name: 'Indore Dance Festival', month: 'February' }],
+      cuisine: ['Indore street food trails', 'Poha & Jalebi', 'Bhutte ka Kees'],
+      localInfo: ['Tourist Helpline – 1800-233-1234', 'Nearest hospitals & police contact', 'Latest weather updates'],
+      businesses: ['Marketplace for handlooms', 'Local handicrafts shops', 'Homestays & guest houses'],
+      itineraries: {
+        1: ['Morning: Visit Rajwada Palace', 'Afternoon: Explore Sarafa Bazaar', 'Evening: Dinner at local street food spots'],
+        2: ['Day 1 as above', 'Day 2: Visit Lal Bagh Palace and Kanch Mandir', 'Night: Cultural show'],
+        3: ['Day 1 & 2 as above', 'Day 3: Day trip to Mandu historical site']
+      }
+    },
+    Bhopal: {
+      attractions: ['Upper Lake (Bhojtal)', 'Bhimbetka Rock Shelters', 'Taj-ul-Masajid', 'Sanchi Stupa'],
+      festivals: [{ name: 'Bhopal Tansen Music Festival', month: 'December' }, { name: 'Urs Festival', month: 'August' }],
+      cuisine: ['Bhopali Gosht Korma', 'Seekh Kebabs', 'Sulaimani Tea'],
+      localInfo: ['Tourist Helpline – 1800-233-1234', 'Nearest hospitals & police contact', 'Flood advisory updates'],
+      businesses: ['Handicraft markets', 'Tour guides', 'Cultural homestays'],
+      itineraries: {
+        1: ['Morning: Boating on Upper Lake', 'Afternoon: Visit Sanchi Stupa', 'Evening: Local market stroll'],
+        2: ['Day 1 as above', 'Day 2: Explore Bhimbetka Caves and Taj-ul-Masajid']
+      }
+    },
+    Ujjain: {
+      attractions: ['Mahakaleshwar Temple', 'Ram Ghat', 'Kal Bhairav Temple', 'Vedh Shala Observatory'],
+      festivals: [{ name: 'Simhastha Kumbh', month: 'April' }, { name: 'Mahashivratri Fair', month: 'February' }],
+      cuisine: ['Malwa Dal Bafla', 'Kachori', 'Petha'],
+      localInfo: ['Tourist Helpline – 1800-233-1234', 'Nearest hospitals & police contact', 'Seasonal flood warnings'],
+      businesses: ['Local crafts shops', 'Guided temple tours', 'Homestays & guest houses'],
+      itineraries: {
+        1: ['Visit Mahakaleshwar Temple and Ram Ghat', 'Evening puja and local shopping'],
+        2: ['Day 1 as above', 'Day 2: Kal Bhairav Temple visit and Vedh Shala Observatory']
+      }
+    },
+    Jabalpur: {
+      attractions: ['Dhuandhar Falls', 'Bhedaghat Marble Rocks', 'Rani Durgavati Museum', 'Madia Mahal'],
+      festivals: [{ name: 'Narmada Jayanti', month: 'August' }, { name: 'Rang Panchami', month: 'March' }],
+      cuisine: ['Traditional tribal cuisine', 'River fish delicacies', 'Local sweets'],
+      localInfo: ['Tourist Helpline – 1800-233-1234', 'Hospitals & emergency services', 'Weather advisories'],
+      businesses: ['Handicrafts market', 'Local tours', 'Traditional homestays'],
+      itineraries: {}
+    },
+    Gwalior: {
+      attractions: ['Gwalior Fort', 'Sas Bahu Temples', 'Tansen Tomb', 'Scindia Museum'],
+      festivals: [{ name: 'Tansen Music Festival', month: 'December' }, { name: 'Gwalior Dance Festival', month: 'February' }],
+      cuisine: ['Gwaliori Kebabs', 'Street food in old town', 'Local sweets'],
+      localInfo: ['Tourist Helpline – 1800-233-1234', 'Hospital contacts', 'Weather alerts'],
+      businesses: ['Local crafts shops', 'Homestays', 'Cultural tours'],
+      itineraries: {}
+    }
+  };
+
+  const nav = document.querySelector('nav');
+  const hamburger = document.querySelector('.hamburger');
+  hamburger.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    let expanded = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', !expanded);
+    document.querySelector('.nav-links').classList.toggle('active');
+  });
+  hamburger.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      hamburger.click();
+    }
+  });
+
+  const loginForm = document.getElementById('loginForm');
+  const loginPage = document.getElementById('loginPage');
+  const locationPage = document.getElementById('locationPage');
+  const locationForm = document.getElementById('locationForm');
+  const mainPortal = document.getElementById('mainPortal');
+  const modal = document.getElementById('generalModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = loginForm.username.value.trim();
+    const password = loginForm.password.value.trim();
+    if(!username || !password) {
+      alert("Please enter username and password.");
+      return;
+    }
+    loginPage.style.display = 'none';
+    locationPage.style.display = 'block';
+    loginForm.reset();
+  });
+
+  locationForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const currentLocation = locationForm.currentLocation.value.trim();
+    const destination = locationForm.destination.value.trim();
+    const daysCount = locationForm.daysCount.value.trim();
+    if(!currentLocation || !destination || !daysCount || isNaN(daysCount) || daysCount < 1) {
+      alert("Please enter location, destination, and a valid number of days.");
+      return;
+    }
+    window.travelLocation = capitalizeFirstLetter(currentLocation);
+    window.travelDestination = capitalizeFirstLetter(destination);
+    window.travelDays = Number(daysCount);
+    locationPage.style.display = 'none';
+    mainPortal.style.display = 'block';
+    window.scrollTo(0, 0);
+    locationForm.reset();
+    // After showing portal, populate main page contents dynamically
+    populateMainContent();
+  });
+
+  function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+  }
+
+  function openGeneralModal(title, content) {
+    modalTitle.innerText = title;
+    modalBody.innerHTML = content;
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden', 'false');
+  }
+  function closeGeneralModal() {
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  // Populate main page content based on current location and destination
+  function populateMainContent() {
+    populateAttractions();
+    populateCalendar();
+    populateItinerary();
+    populateLocalInfo();
+    populateCuisine();
+    populateBusiness();
+  }
+
+  function safeGet(arr) {
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function populateAttractions() {
+    const city = window.travelLocation;
+    const dest = window.travelDestination;
+    const attractsCity = safeGet(cityData[city]?.attractions);
+    const attractsDest = safeGet(cityData[dest]?.attractions);
+    let content = '';
+    if(attractsCity.length) content += `<li><strong>In ${city}:</strong></li>` + attractsCity.map(a => `<li>${a}</li>`).join('');
+    if(attractsDest.length) content += `<li><strong>In ${dest}:</strong></li>` + attractsDest.map(a => `<li>${a}</li>`).join('');
+    document.getElementById('attractionsList').innerHTML = content || '<li>No attractions found.</li>';
+  }
+
+  function populateCalendar() {
+    const days = window.travelDays || 1;
+    const city = window.travelLocation;
+    const dest = window.travelDestination;
+    const cityFests = safeGet(cityData[city]?.festivals);
+    const destFests = safeGet(cityData[dest]?.festivals);
+    const today = new Date();
+    let content = "";
+    for(let i=0; i<days; i++) {
+      let d = new Date(today.getTime() + i*24*60*60*1000);
+      let dayStr = d.toLocaleDateString('en-IN', {weekday:'short',month:'short',day:'numeric',year:'numeric'});
+      let cityEvents = cityFests.filter(f=> new Date(`${f.month} 1, ${d.getFullYear()}`).getMonth() === d.getMonth());
+      let destEvents = destFests.filter(f=> new Date(`${f.month} 1, ${d.getFullYear()}`).getMonth() === d.getMonth());
+      let events = cityEvents.concat(destEvents);
+      let eventStr = events.length ? events.map(e=>`<span style="color:#1271c6; font-weight:600;">${e.name}</span>`).join(', ') : '';
+      content += `<li><b>${dayStr}</b> ${eventStr}</li>`;
+    }
+    document.getElementById('calendarList').innerHTML = content;
+  }
+
+  function populateItinerary() {
+    const city = window.travelLocation;
+    const dest = window.travelDestination;
+    const days = window.travelDays || 1;
+    const cityIti = cityData[city]?.itineraries || {};
+    const destIti = cityData[dest]?.itineraries || {};
+    let content = `<div><strong>From:</strong> ${city} <br/><strong>To:</strong> ${dest} <br/><strong>Duration:</strong> ${days} day(s)</div><hr>`;
+    for(let day=1;day<=days;day++){
+      content += `<div style="margin-bottom:12px;"><b>Day ${day}:</b><br/>`;
+      // First half days in city, second half in destination
+      if(day <= Math.ceil(days/2)) {
+        let plans = cityIti[day] || [`Explore major sites of ${city}`];
+        content += plans.join('<br/>');
+      } else {
+        let destDay = day - Math.ceil(days/2);
+        let plans = destIti[destDay] || [`Enjoy local highlights of ${dest}`];
+        content += plans.join('<br/>');
+      }
+      content += '</div>';
+    }
+    document.getElementById('plannerContent').innerHTML = content;
+  }
+
+  function populateLocalInfo() {
+    const city = window.travelLocation;
+    const dest = window.travelDestination;
+    const cityInfo = safeGet(cityData[city]?.localInfo);
+    const destInfo = safeGet(cityData[dest]?.localInfo);
+    let content = '';
+    if(cityInfo.length) content += `<li><strong>${city}:</strong></li>` + cityInfo.map(i=>`<li>${i}</li>`).join('');
+    if(destInfo.length) content += `<li><strong>${dest}:</strong></li>` + destInfo.map(i=>`<li>${i}</li>`).join('');
+    document.getElementById('localInfoList').innerHTML = content || '<li>No local info available.</li>';
+  }
+
+  function populateCuisine() {
+    const city = window.travelLocation;
+    const dest = window.travelDestination;
+    const cityCuisine = safeGet(cityData[city]?.cuisine);
+    const destCuisine = safeGet(cityData[dest]?.cuisine);
+    let content = '';
+    if(cityCuisine.length) content += `<li><strong>${city}:</strong></li>` + cityCuisine.map(c=>`<li>${c}</li>`).join('');
+    if(destCuisine.length) content += `<li><strong>${dest}:</strong></li>` + destCuisine.map(c=>`<li>${c}</li>`).join('');
+    document.getElementById('cuisineList').innerHTML = content || '<li>No cuisine info available.</li>';
+  }
+
+  function populateBusiness() {
+    const city = window.travelLocation;
+    const dest = window.travelDestination;
+    const cityBus = safeGet(cityData[city]?.businesses);
+    const destBus = safeGet(cityData[dest]?.businesses);
+    let content = '';
+    if(cityBus.length) content += `<li><strong>${city}:</strong></li>` + cityBus.map(b=>`<li>${b}</li>`).join('');
+    if(destBus.length) content += `<li><strong>${dest}:</strong></li>` + destBus.map(b=>`<li>${b}</li>`).join('');
+    document.getElementById('businessList').innerHTML = content || '<li>No business info available.</li>';
+  }
+
+  // Utility modal functions reused from earlier
+  function openAttractions() {
+    openGeneralModal('Hidden Local Attractions', document.getElementById('attractionsList').innerHTML);
+  }
+  function openCalendar(days = window.travelDays) {
+    openGeneralModal('Your Travel Calendar', document.getElementById('calendarList').innerHTML);
+  }
+  function openItinerary() {
+    openGeneralModal('Your Smart Itinerary', document.getElementById('plannerContent').innerHTML);
+  }
+  function openLocalInfo() {
+    openGeneralModal('Emergency & Local Info', document.getElementById('localInfoList').innerHTML);
+  }
+  function openCuisine() {
+    openGeneralModal('Local Cuisine Highlights', document.getElementById('cuisineList').innerHTML);
+  }
+  function openMap() {
+    openGeneralModal('Offline Travel Map', `<p>Download offline travel maps highlighting tourist spots, hotels, and safety info around <strong>${window.travelLocation || 'your favorite region'}</strong>.</p>`);
+  }
+  function openBusiness() {
+    openGeneralModal('Boost to Local Businesses', document.getElementById('businessList').innerHTML);
+  }
+
+  // Hamburger menu toggle with accessibility
+  hamburger.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    let expanded = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', !expanded);
+    document.querySelector('.nav-links').classList.toggle('active');
+  });
+  hamburger.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      hamburger.click();
+    }
+  });
+</script>
+</body>
+</html>
